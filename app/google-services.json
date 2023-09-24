@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "923711310446",
+    "project_id": "prima-fe951",
+    "storage_bucket": "prima-fe951.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:923711310446:android:78d6b2e49fbf7fb00e347f",
+        "android_client_info": {
+          "package_name": "com.example.kelineyt"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBP2XI8xrkoScoeq-iXmftQk1ktyHBIC4Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:923711310446:android:24a88e140b8b77bb0e347f",
+        "android_client_info": {
+          "package_name": "com.example.productsadder"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBP2XI8xrkoScoeq-iXmftQk1ktyHBIC4Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
