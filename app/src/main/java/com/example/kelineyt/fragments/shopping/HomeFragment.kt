@@ -31,7 +31,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             MainCategoryFragment(),
             SareeFragment(),
             TopWareFragment(),
-            TableFragment(),
+            LowerFragment(),
             BedSheetsFragment(),
             JewelleryFragment()
         )
@@ -46,7 +46,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                 0 -> tab.text = "Main"
                 1 -> tab.text = "Saree"
                 2 -> tab.text = "TopWare"
-                3 -> tab.text = "Table"
+                3 -> tab.text = "Lower"
                 4 -> tab.text = "BedSheets"
                 5 -> tab.text = "Jewellery"
             }
