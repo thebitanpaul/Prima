@@ -29,11 +29,11 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
         val categoriesFragments = arrayListOf(
             MainCategoryFragment(),
-            ChairFragment(),
-            CupboardFragment(),
+            SareeFragment(),
+            TopWareFragment(),
             TableFragment(),
-            AccessoryFragment(),
-            FurnitureFragment()
+            BedSheetsFragment(),
+            JewelleryFragment()
         )
 
         binding.viewpagerHome.isUserInputEnabled = false
@@ -44,11 +44,11 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         TabLayoutMediator(binding.tabLayout, binding.viewpagerHome) { tab, position ->
             when (position) {
                 0 -> tab.text = "Main"
-                1 -> tab.text = "Chair"
-                2 -> tab.text = "Cupboard"
+                1 -> tab.text = "Saree"
+                2 -> tab.text = "TopWare"
                 3 -> tab.text = "Table"
-                4 -> tab.text = "Accessory"
-                5 -> tab.text = "Furniture"
+                4 -> tab.text = "BedSheets"
+                5 -> tab.text = "Jewellery"
             }
         }.attach()
     }

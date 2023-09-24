@@ -15,13 +15,13 @@ import kotlinx.coroutines.flow.collectLatest
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class FurnitureFragment: BaseCategoryFragment() {
+class JewelleryFragment: BaseCategoryFragment() {
 
     @Inject
     lateinit var firestore: FirebaseFirestore
 
     val viewModel by viewModels<CategoryViewModel> {
-        BaseCategoryViewModelFactoryFactory(firestore, Category.Furniture)
+        BaseCategoryViewModelFactoryFactory(firestore, Category.Jewellery)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
