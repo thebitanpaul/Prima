@@ -1,5 +1,6 @@
 <resources>
-    <string name="app_name">KelineYt</string>
-    <string name="rightAddress">The Right Address\nFor Shopping\nAnyday</string>
-    <string name="qulity">It is now very easy to reach the\nbest quality among the\nproducts on the internet!</string>
+    <string name="app_name">Prima</string>
+    <string name="rightAddress">The Right Address\nFor Selling Your\nProducts</string>
+    <string name="requestsent">Your Registration Request\n Is Sent For Verification</string>
+    <string name="qulity">It is now very easy to reach the\nglobal audience and sale\nyour products globally!</string>
 </resources>

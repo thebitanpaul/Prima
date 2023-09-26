@@ -1,0 +1,36 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="20"
+    android:viewportHeight="20">
+
+    <!-- Define the group for the box and plus icon -->
+    <group>
+        <!-- Define the box shape -->
+        <path
+            android:pathData="M4,4 L4,16 L16,16 L16,4 L4,4 Z"
+            android:strokeLineJoin="round"
+            android:strokeWidth="1.5"
+            android:fillColor="#00000000"
+            android:strokeColor="#97aabd"
+            android:strokeLineCap="round"/>
+
+        <!-- Define the horizontal line for the plus icon -->
+        <path
+            android:pathData="M8,10 L12,10"
+            android:strokeLineJoin="round"
+            android:strokeWidth="1.5"
+            android:fillColor="#00000000"
+            android:strokeColor="#97aabd"
+            android:strokeLineCap="round"/>
+
+        <!-- Define the vertical line for the plus icon -->
+        <path
+            android:pathData="M10,8 L10,12"
+            android:strokeLineJoin="round"
+            android:strokeWidth="1.5"
+            android:fillColor="#00000000"
+            android:strokeColor="#97aabd"
+            android:strokeLineCap="round"/>
+    </group>
+</vector>

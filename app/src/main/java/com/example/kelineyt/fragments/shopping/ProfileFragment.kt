@@ -16,6 +16,7 @@ import com.bumptech.glide.Glide
 import com.example.kelineyt.BuildConfig
 import com.example.kelineyt.R
 import com.example.kelineyt.activities.LoginRegisterActivity
+import com.example.kelineyt.becomeaseller
 import com.example.kelineyt.databinding.FragmentProfileBinding
 import com.example.kelineyt.util.Resource
 import com.example.kelineyt.util.showBottomNavigationView
@@ -56,6 +57,16 @@ class ProfileFragment : Fragment() {
             )
             findNavController().navigate(action)
         }
+
+
+        binding.linearBecomeASeller.setOnClickListener {
+            // Start your Java class directly using an Intent
+            val intent = Intent(context, becomeaseller::class.java)
+            startActivity(intent)
+        }
+
+
+
 
         binding.linearLogOut.setOnClickListener {
             viewModel.logout()
