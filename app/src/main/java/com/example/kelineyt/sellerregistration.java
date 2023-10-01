@@ -16,6 +16,9 @@ import android.os.AsyncTask;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -63,7 +66,10 @@ public class sellerregistration extends AppCompatActivity {
     public String authEmail;
     FirebaseFirestore fstore;
     GoogleSignInAccount googleAcct;
-
+    public String[] producttypeoptions = {"Clothing", "Jewellery", "HomeAccessories"};
+    public String itemproduct;
+    ArrayAdapter<String> adapterItems;
+    AutoCompleteTextView autoCompleteTextViewProducts;
     FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -76,10 +82,20 @@ public class sellerregistration extends AppCompatActivity {
         fullname = findViewById(R.id.fullname);
         phone = findViewById(R.id.phone);
         email = findViewById(R.id.email);
-
-        producttype = findViewById(R.id.producttype);
+        autoCompleteTextViewProducts = findViewById(R.id.producttype);
         businessname = findViewById(R.id.businessname);
         btnregister = findViewById(R.id.btnregister);
+
+        //selecting product type
+        adapterItems = new ArrayAdapter<String>(this, R.layout.list_item,producttypeoptions);
+        autoCompleteTextViewProducts.setAdapter(adapterItems);
+        autoCompleteTextViewProducts.setOnItemClickListener(new AdapterView.OnItemClickListener(){
+            @Override
+            public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
+                itemproduct = adapterView.getItemAtPosition(i).toString();
+            }
+
+        });
 
         googleAcct = GoogleSignIn.getLastSignedInAccount(this);
 
@@ -106,7 +122,7 @@ public class sellerregistration extends AppCompatActivity {
                 String messageToSendone = fullname.getText().toString();
                 String messageToSendtwo = phone.getText().toString();
                 String messageToSendthree = email.getText().toString();
-                String messageToSendfour = producttype.getText().toString();
+                String messageToSendfour = itemproduct;
                 String messageToSendfive = businessname.getText().toString();
 
                 if (TextUtils.isEmpty(messageToSendone)){

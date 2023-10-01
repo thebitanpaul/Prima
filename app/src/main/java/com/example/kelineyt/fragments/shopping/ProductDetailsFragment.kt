@@ -96,7 +96,7 @@ class ProductDetailsFragment : Fragment() {
 
         binding.apply {
             tvProductName.text = product.name
-            tvProductPrice.text = "$ ${product.price}"
+            tvProductPrice.text = "₹ ${product.price}"
             tvProductDescription.text = product.description
 
             if (product.colors.isNullOrEmpty())

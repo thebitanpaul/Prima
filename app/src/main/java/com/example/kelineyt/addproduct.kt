@@ -14,6 +14,8 @@ import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
+import android.widget.ArrayAdapter
+import android.widget.AutoCompleteTextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.net.toFile
@@ -40,11 +42,17 @@ class addproduct : AppCompatActivity() {
     var selectedImages = mutableListOf<Uri>()
     val firestore = Firebase.firestore
     private val storage = Firebase.storage.reference
+    private lateinit var productTypeAutoComplete: AutoCompleteTextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
 
+        productTypeAutoComplete = findViewById(R.id.edCategory)
+
+        val productTypeOptions = arrayOf("Jewellery", "EthnicWare", "TopWare", "Lower", "HomeAccessories","Special Products", "Best Deals")
+        val adapter = ArrayAdapter(this, R.layout.list_item, productTypeOptions)
+        productTypeAutoComplete.setAdapter(adapter)
 
         binding.buttonColorPicker.setOnClickListener {
             Toast.makeText(this, "Color Picker", Toast.LENGTH_SHORT).show()
