@@ -24,7 +24,7 @@ public class selleroptions extends AppCompatActivity {
             public void onClick(View v) {
                 Intent intent = new Intent(selleroptions.this, addproduct.class);
                 startActivity(intent);
-
+                finish();
             }
         });
 
@@ -33,7 +33,7 @@ public class selleroptions extends AppCompatActivity {
             public void onClick(View v) {
                 Intent intent = new Intent(selleroptions.this, trackorder.class);
                 startActivity(intent);
-
+                finish();
             }
         });
     }

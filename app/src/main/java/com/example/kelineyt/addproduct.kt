@@ -3,6 +3,7 @@ package com.example.kelineyt
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.app.Activity
+import android.app.ProgressDialog
 import android.content.Intent
 import android.content.Intent.ACTION_GET_CONTENT
 import android.graphics.Bitmap
@@ -31,7 +32,7 @@ import java.io.ByteArrayOutputStream
 import java.io.File
 import java.util.UUID
 
-
+private var progressDialog: ProgressDialog? = null
 class addproduct : AppCompatActivity() {
 
     private val binding by lazy { ActivityAddproductBinding.inflate(layoutInflater) }
@@ -94,12 +95,28 @@ class addproduct : AppCompatActivity() {
             selectImagesActivityResult.launch(intent)
         }
 
+        binding.btnSave.setOnClickListener {
+            val productValidation = validateInformation()
+            if (!productValidation) {
+                Toast.makeText(this, "Check your inputs", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            // Initialize and show the progress dialog
+            progressDialog = ProgressDialog(this)
+            progressDialog?.setTitle("Uploading Product")
+            progressDialog?.setMessage("Please be patient...")
+            progressDialog?.setCancelable(false)
+            progressDialog?.show()
+
+            saveProducts() {
+                Log.d("test", it.toString())
+            }
+        }
+
 
     }
 
-    private fun hideLoading() {
-        binding.progressbar.visibility = View.INVISIBLE
-    }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
         menuInflater.inflate(R.menu.toolbar_menu, menu)
@@ -146,7 +163,6 @@ class addproduct : AppCompatActivity() {
         val offerPercentage = binding.edOfferPercentage.text.toString().trim()
 
         lifecycleScope.launch {
-            showLoading()
             try {
                 async {
                     Log.d("test1", "test")
@@ -161,7 +177,7 @@ class addproduct : AppCompatActivity() {
                     }
                 }.await()
             } catch (e: java.lang.Exception) {
-                hideLoading()
+                hideProgressDialog()
                 state(false)
             }
 
@@ -181,13 +197,31 @@ class addproduct : AppCompatActivity() {
 
             firestore.collection("Products").add(product).addOnSuccessListener {
                 state(true)
-                hideLoading()
+                hideProgressDialog()
+                Toast.makeText(this@addproduct, "Product added successfully", Toast.LENGTH_SHORT).show()
+
+                binding.edName.text.clear()
+                binding.edCategory.text.clear()
+                binding.edPrice.text.clear()
+                binding.edSizes.text.clear()
+                binding.edDescription.text.clear()
+                binding.edOfferPercentage.text.clear()
+                selectedImages.clear()
+                selectedColors.clear()
+                updateImages()
+                updateColors()
             }.addOnFailureListener {
                 Log.e("test2", it.message.toString())
                 state(false)
-                hideLoading()
+                hideProgressDialog()
+                Toast.makeText(this@addproduct, "DataBase Error Occurred!\nFailed to add product", Toast.LENGTH_SHORT).show()
             }
         }
+    }
+
+    private fun hideProgressDialog() {
+        progressDialog?.dismiss()
+        progressDialog = null
     }
 
 
@@ -197,10 +231,7 @@ class addproduct : AppCompatActivity() {
         val sizesList = sizes.split(",").map { it.trim() }
         return sizesList
     }
-    private fun showLoading() {
-        binding.progressbar.visibility = View.VISIBLE
 
-    }
 
     private fun getImagesByteArrays(): List<ByteArray> {
         val imagesByteArray = mutableListOf<ByteArray>()
