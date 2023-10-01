@@ -1,5 +1,6 @@
 package com.example.kelineyt;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
@@ -21,8 +22,22 @@ import android.widget.Toast;
 
 import com.example.kelineyt.activities.ShoppingActivity;
 import com.example.kelineyt.fragments.shopping.ProfileFragment;
+import com.google.android.gms.auth.api.signin.GoogleSignIn;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.FirebaseApp;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.CollectionReference;
+import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.FirebaseFirestore;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Properties;
+import java.util.UUID;
 
 import javax.mail.Message;
 import javax.mail.MessagingException;
@@ -35,7 +50,7 @@ import javax.mail.internet.MimeMessage;
 
 public class sellerregistration extends AppCompatActivity {
 
-    EditText fullname, phone, email, producttype;
+    EditText fullname, phone, email, producttype, businessname;
     Button btnregister;
     AsyncTask mytask;
     public Session session;
@@ -43,17 +58,40 @@ public class sellerregistration extends AppCompatActivity {
     public String password;
     public String subject;
     public String messageToSend;
+    public String documentId;
+    public String googleEmail;
+    public String authEmail;
+    FirebaseFirestore fstore;
+    GoogleSignInAccount googleAcct;
+
+    FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_sellerregistration);
 
+        FirebaseApp.initializeApp(this);
+
+        fstore = FirebaseFirestore.getInstance();
         fullname = findViewById(R.id.fullname);
         phone = findViewById(R.id.phone);
         email = findViewById(R.id.email);
+
         producttype = findViewById(R.id.producttype);
+        businessname = findViewById(R.id.businessname);
         btnregister = findViewById(R.id.btnregister);
 
+        googleAcct = GoogleSignIn.getLastSignedInAccount(this);
+
+        if(googleAcct!=null){
+            googleEmail = googleAcct.getEmail();
+            email.setText(googleEmail);
+        }
+        if (currentUser != null) {
+            // Get the user's email address
+            authEmail = currentUser.getEmail();
+            email.setText(authEmail);
+        }
 
         btnregister.setOnClickListener(new View.OnClickListener() {
 
@@ -63,22 +101,13 @@ public class sellerregistration extends AppCompatActivity {
 
 
                 username = "primaappbusiness@gmail.com";
-                password = "qhgsvailjgvkjdnq";
+                password = getString(R.string.emailPassword);
 
                 String messageToSendone = fullname.getText().toString();
                 String messageToSendtwo = phone.getText().toString();
                 String messageToSendthree = email.getText().toString();
                 String messageToSendfour = producttype.getText().toString();
-
-                StringBuilder all = new StringBuilder();
-                all.append("Hi Bitan Sir, I'm "+messageToSendone);
-                all.append(", my phone no is: "+messageToSendtwo);
-                all.append(", my email id is: "+messageToSendthree);
-                all.append(", and I want to sell my product category: "+messageToSendfour+", on your platform, that is Prima app. Please accept my request.");
-                messageToSend = all.toString();
-
-
-                subject = "Business Registration Request";
+                String messageToSendfive = businessname.getText().toString();
 
                 if (TextUtils.isEmpty(messageToSendone)){
                     fullname.setError("Please enter your full name!");
@@ -109,6 +138,48 @@ public class sellerregistration extends AppCompatActivity {
                     producttype.setError("Please enter your product category!");
                     return;
                 }
+                if (TextUtils.isEmpty(messageToSendfive)){
+                    businessname.setError("Please enter your business name!");
+                    return;
+                }
+
+                //For firestore
+                Map<String,Object> seller = new HashMap<>();
+                seller.put("Full Name",messageToSendone);
+                seller.put("Phone",messageToSendtwo);
+                seller.put("Email",messageToSendthree);
+                seller.put("Product Type",messageToSendfour);
+                seller.put("Business Name",messageToSendfive);
+                seller.put("Status","Pending");
+
+                String uniqueIdGenerator = UUID.randomUUID().toString();
+
+
+                StringBuilder documentIdGenerator = new StringBuilder();
+                documentIdGenerator.append(messageToSendone);
+                documentIdGenerator.append(" - "+uniqueIdGenerator);
+                documentId = documentIdGenerator.toString();
+                fstore.collection("SellerRegistration").document(documentId).set(seller).addOnCompleteListener(new OnCompleteListener<Void>() {
+                    @Override
+                    public void onComplete(@NonNull Task<Void> task) {
+                        if (task.isSuccessful()) {
+                            Toast.makeText(sellerregistration.this, "Credentials Saved, Sending mail to Bitan Paul.", Toast.LENGTH_LONG).show();
+
+                        }
+                    }
+                });
+
+                //For mail sending
+                StringBuilder all = new StringBuilder();
+                all.append("Hi Bitan Sir, I'm "+messageToSendone);
+                all.append(", my phone no is: "+messageToSendtwo);
+                all.append(", my email id is: "+messageToSendthree);
+                all.append(", my business name is: "+messageToSendfive);
+                all.append(", and I want to sell my product category: "+messageToSendfour+", on your platform, that is Prima app. Please accept my request.");
+                messageToSend = all.toString();
+
+
+                subject = "Business Registration Request";
 
                 //Caling the Asynctask class to execute and send mail
                 mytask = new MyTask().execute();

@@ -1,10 +1,12 @@
 package com.example.kelineyt.fragments.lognRegister
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
@@ -52,6 +54,12 @@ class RegisterFragment : Fragment() {
                 )
                 val password = edPasswordRegister.text.toString()
                 viewModel.createAccountWithEmailAndPassword(user, password)
+
+                Toast.makeText(requireContext(), "Registered!\nLog in now", Toast.LENGTH_LONG).show()
+
+                //here navigate to the log in fragment
+                findNavController().navigate(R.id.action_registerFragment_to_loginFragment)
+
             }
         }
 

@@ -42,7 +42,7 @@ public class splashScreen extends AppCompatActivity {
                 finish();
 
             }
-        },2600);
+        },26);
     }
 
     @Override
